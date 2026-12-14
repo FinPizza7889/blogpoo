@@ -2,6 +2,9 @@
 
 require_once 'libraries/database.php';
 require_once 'libraries/utils.php';
+require_once 'libraries/models/Articles.php';
+
+$model = new Articles();
 
 /**
  * DANS CE FICHIER, ON CHERCHE A SUPPRIMER L'ARTICLE DONT L'ID EST PASSE EN GET
@@ -29,12 +32,12 @@ $id = $_GET['id'];
  */
 
 
-$pdo = getPdo();
+
 
 /**
  * 3. Vérification que l'article existe bel et bien
  */
-$article = findArticle($id);
+$article = $model->find($id);
 
 if (!$article) {
     die("L'article $id n'existe pas, vous ne pouvez donc pas le supprimer !");
@@ -43,7 +46,7 @@ if (!$article) {
 /**
  * 4. Réelle suppression de l'article
  */
-deleteArticle($id);
+$model->delete($id);
 
 /**
  * 5. Redirection vers la page d'accueil

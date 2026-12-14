@@ -2,6 +2,7 @@
 
 require_once 'libraries/database.php';
 require_once 'libraries/utils.php';
+require_once 'libraries/models/Comment.php';
 
 /**
  * DANS CE FICHIER ON CHERCHE A SUPPRIMER LE COMMENTAIRE DONT L'ID EST PASSE EN PARAMETRE GET !
@@ -30,12 +31,10 @@ $id = $_GET['id'];
  */
 
 
-$pdo = getPdo();
-
 /**
  * 3. Vérification de l'existence du commentaire
  */
-$commentaire=findComment($id);
+$commentaire=$model->findComment($id);
 if (!$commentaire) {
     die("Aucun commentaire n'a l'identifiant $id !");
 }

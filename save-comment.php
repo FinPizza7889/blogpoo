@@ -2,6 +2,8 @@
 
 require_once 'libraries/database.php';
 require_once 'libraries/utils.php';
+require_once 'libraries/models/Comment.php';
+
 
 /**
  * CE FICHIER DOIT ENREGISTRER UN NOUVEAU COMMENTAIRE EST REDIRIGER SUR L'ARTICLE !
@@ -59,8 +61,6 @@ if (!$author || !$article_id || !$content) {
  * PS : Ca fait plusieurs fois qu'on écrit ces lignes pour se connecter ?! 
  */
 
-
-$pdo = getPdo();
 
 // Si rien n'est revenu, on fait une erreur
 if (!articleExists($article_id)) {
