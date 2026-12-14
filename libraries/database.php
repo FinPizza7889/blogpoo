@@ -76,7 +76,7 @@ function articleExists(int $article_id): bool
     return $article !== false;
 }
 
-function insertComment()
+function insertComment(string $author, string $content, int $article_id): void
 {
     $pdo = getPdo();
     $query = $pdo->prepare('INSERT INTO comments SET author = :author, content = :content, article_id = :article_id, created_at = NOW()');
