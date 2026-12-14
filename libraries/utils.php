@@ -1,4 +1,5 @@
 <?php
+
 //render('articles/show')
 function render(string $path, array $variables =[])
 { //['var1' => 2, 'var2'=> "burri"]
