@@ -1,5 +1,8 @@
 <?php
 
+require_once 'libraries/database.php';
+require_once 'libraries/utils.php';
+
 /**
  * CE FICHIER A POUR BUT D'AFFICHER LA PAGE D'ACCUEIL !
  * 
@@ -13,7 +16,7 @@
  * - Le mode d'erreur : le mode exception permet à PDO de nous prévenir violament quand on fait une erreur ;-)
  * - Le mode d'exploitation : FETCH_ASSOC veut dire qu'on exploitera les données sous la forme de tableaux associatifs
  */
-require_once 'libraries/database.php';
+
 
 $pdo = getPdo();
 
@@ -29,8 +32,6 @@ $articles = $resultats->fetchAll();
  * 3. Affichage
  */
 $pageTitle = "Accueil";
-ob_start();
-require('templates/articles/index.html.php');
-$pageContent = ob_get_clean();
-
-require('templates/layout.html.php');
+render('articles/index', [
+    'articles' => $articles
+]);
